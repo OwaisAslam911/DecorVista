@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34728.123
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DecorVista", "DecorVista\DecorVista.csproj", "{90BB9404-41BF-46A5-A75F-24CBE976CD0D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{90BB9404-41BF-46A5-A75F-24CBE976CD0D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90BB9404-41BF-46A5-A75F-24CBE976CD0D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{90BB9404-41BF-46A5-A75F-24CBE976CD0D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{90BB9404-41BF-46A5-A75F-24CBE976CD0D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {123BD91F-ED0A-47CD-994D-9F6617B88F26}
+	EndGlobalSection
+EndGlobal

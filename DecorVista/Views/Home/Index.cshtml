@@ -1,0 +1,340 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+    <!-- Hero Carousel -->
+    <section id="home" class="hero-carousel">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="background-image: url('/placeholder.svg?height=600&width=1200');">
+                    <div class="carousel-overlay">
+                        <div class="carousel-content">
+                            <h1>Transform Your Space</h1>
+                            <p>Connect with professional interior designers and bring your dream home to life with personalized design solutions.</p>
+                            <a href="index.html" class="btn btn-light btn-lg">Start Your Journey</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-item" style="background-image: url('/placeholder.svg?height=600&width=1200');">
+                    <div class="carousel-overlay">
+                        <div class="carousel-content">
+                            <h1>Expert Design Solutions</h1>
+                            <p>Our network of certified interior designers specializes in creating beautiful, functional spaces tailored to your lifestyle.</p>
+                            <a href="#designers" class="btn btn-light btn-lg">Meet Our Designers</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-item" style="background-image: url('/placeholder.svg?height=600&width=1200');">
+                    <div class="carousel-overlay">
+                        <div class="carousel-content">
+                            <h1>Luxury Meets Comfort</h1>
+                            <p>From concept to completion, we ensure every detail reflects your personal style and enhances your daily living experience.</p>
+                            <a href="#designs" class="btn btn-light btn-lg">View Gallery</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Happy Clients</span>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <span class="stat-number">150+</span>
+                        <span class="stat-label">Expert Designers</span>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Projects Completed</span>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Designs Section -->
+    <section id="designs" class="py-5" style="background-color: var(--accent-color);">
+        <div class="container">
+            <h2 class="section-title">Featured Designs</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="design-card">
+                        <img src="/placeholder.svg?height=250&width=400" alt="Minimalist Living Room">
+                        <div class="design-card-body">
+                            <h5>Minimalist Living Room</h5>
+                            <p class="text-muted">Clean lines and neutral tones create a serene, uncluttered space perfect for modern living.</p>
+                            <small class="text-primary">By Sarah Johnson</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="design-card">
+                        <img src="/placeholder.svg?height=250&width=400" alt="Rustic Kitchen">
+                        <div class="design-card-body">
+                            <h5>Rustic Farmhouse Kitchen</h5>
+                            <p class="text-muted">Warm wood tones and vintage accents bring countryside charm to this inviting kitchen space.</p>
+                            <small class="text-primary">By Michael Chen</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="design-card">
+                        <img src="/placeholder.svg?height=250&width=400" alt="Contemporary Bedroom">
+                        <div class="design-card-body">
+                            <h5>Contemporary Master Suite</h5>
+                            <p class="text-muted">Bold colors and sleek furniture create a sophisticated retreat for rest and relaxation.</p>
+                            <small class="text-primary">By Emma Rodriguez</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="design-card">
+                        <img src="/placeholder.svg?height=250&width=400" alt="Industrial Loft">
+                        <div class="design-card-body">
+                            <h5>Industrial Loft Design</h5>
+                            <p class="text-muted">Exposed brick and metal fixtures combine to create an edgy, urban living environment.</p>
+                            <small class="text-primary">By David Park</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="design-card">
+                        <img src="/placeholder.svg?height=250&width=400" alt="Scandinavian Dining">
+                        <div class="design-card-body">
+                            <h5>Scandinavian Dining Room</h5>
+                            <p class="text-muted">Light woods and crisp whites embody the essence of Nordic design philosophy.</p>
+                            <small class="text-primary">By Lisa Anderson</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="design-card">
+                        <img src="/placeholder.svg?height=250&width=400" alt="Luxury Bathroom">
+                        <div class="design-card-body">
+                            <h5>Luxury Spa Bathroom</h5>
+                            <p class="text-muted">Marble surfaces and gold accents transform this bathroom into a personal spa retreat.</p>
+                            <small class="text-primary">By James Wilson</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Designers Section -->
+    <section id="designers" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Meet Our Top Designers</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="designer-card">
+                        <img src="/placeholder.svg?height=120&width=120" alt="Sarah Johnson" class="designer-avatar">
+                        <h4 class="designer-name">Sarah Johnson</h4>
+                        <p class="designer-specialty">Minimalist & Modern Design</p>
+                        <p class="text-muted">With 8 years of experience, Sarah specializes in creating clean, functional spaces that maximize natural light and minimize clutter.</p>
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <span class="ms-2 text-muted">4.9 (127 reviews)</span>
+                        </div>
+                        <button class="btn btn-outline-primary">View Portfolio</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="designer-card">
+                        <img src="/placeholder.svg?height=120&width=120" alt="Michael Chen" class="designer-avatar">
+                        <h4 class="designer-name">Michael Chen</h4>
+                        <p class="designer-specialty">Rustic & Traditional Design</p>
+                        <p class="text-muted">Michael brings warmth and character to homes through his expertise in rustic and traditional design elements.</p>
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <span class="ms-2 text-muted">4.8 (94 reviews)</span>
+                        </div>
+                        <button class="btn btn-outline-primary">View Portfolio</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="designer-card">
+                        <img src="/placeholder.svg?height=120&width=120" alt="Emma Rodriguez" class="designer-avatar">
+                        <h4 class="designer-name">Emma Rodriguez</h4>
+                        <p class="designer-specialty">Contemporary & Luxury Design</p>
+                        <p class="text-muted">Emma creates sophisticated, high-end interiors that blend contemporary aesthetics with luxurious comfort.</p>
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <span class="ms-2 text-muted">5.0 (156 reviews)</span>
+                        </div>
+                        <button class="btn btn-outline-primary">View Portfolio</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5" style="background-color: var(--accent-color);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title text-start">Why Choose HomeDecor Pro?</h2>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-users fa-2x text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Expert Network</h5>
+                                    <p class="text-muted">Vetted professionals with proven track records</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-palette fa-2x text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Custom Solutions</h5>
+                                    <p class="text-muted">Tailored designs that reflect your unique style</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-clock fa-2x text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Timely Delivery</h5>
+                                    <p class="text-muted">Projects completed on schedule and within budget</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-shield-alt fa-2x text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Quality Guarantee</h5>
+                                    <p class="text-muted">100% satisfaction guarantee on all projects</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="/placeholder.svg?height=400&width=600" alt="About Us" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="fas fa-home me-2"></i>HomeDecor Pro</h5>
+                    <p>Connecting homeowners with professional interior designers to create beautiful, functional living spaces.</p>
+                    <div class="social-links">
+                        <a href="#" class="me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#designs">Gallery</a></li>
+                        <li><a href="#designers">Designers</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Interior Design</a></li>
+                        <li><a href="#">Space Planning</a></li>
+                        <li><a href="#">Color Consultation</a></li>
+                        <li><a href="#">Furniture Selection</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 mb-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="fas fa-envelope me-2"></i>info@homedecorpro.com</p>
+                    <p><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>123 Design Street, City, State 12345</p>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 HomeDecor Pro. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="me-3">Privacy Policy</a>
+                    <a href="#" class="me-3">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  
