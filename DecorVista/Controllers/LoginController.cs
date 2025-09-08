@@ -32,7 +32,7 @@ namespace DecorVista.Controllers
                     HttpContext.Session.SetInt32("UserId", user.UserId);
                     // TODO: set session/cookie here
                     if (user.Role == "Admin")
-                        return RedirectToAction("Index", "AdminDashboard");
+                        return RedirectToAction("Index", "Admin");
 
                     if (user.Role == "Designer" && user.ApprovalStatus == "Approved")
                         return RedirectToAction("Index", "DesignerDashboard");

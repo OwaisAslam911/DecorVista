@@ -15,15 +15,52 @@ public partial class DecorVistaDbContext : DbContext
     {
     }
 
+    public virtual DbSet<Category> Categories { get; set; }
+
+    public virtual DbSet<Gallery> Galleries { get; set; }
+
     public virtual DbSet<InteriorDesigner> InteriorDesigners { get; set; }
+
+    public virtual DbSet<Product> Products { get; set; }
+
+    public virtual DbSet<ProductCategory> ProductCategories { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
 
     public virtual DbSet<UserDetail> UserDetails { get; set; }
 
-  
+   
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Category>(entity =>
+        {
+            entity.HasKey(e => e.CategoryId).HasName("PK__Categori__19093A0BA0BD5A9E");
+
+            entity.Property(e => e.CategoryName).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<Gallery>(entity =>
+        {
+            entity.HasKey(e => e.GalleryId).HasName("PK__Gallery__CF4F7BB56D286066");
+
+            entity.ToTable("Gallery");
+
+            entity.Property(e => e.Caption).HasMaxLength(200);
+            entity.Property(e => e.Category).HasMaxLength(100);
+            entity.Property(e => e.ColorScheme).HasMaxLength(50);
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.Image).HasMaxLength(200);
+            entity.Property(e => e.IsActive).HasDefaultValue(true);
+            entity.Property(e => e.Theme).HasMaxLength(100);
+
+            entity.HasOne(d => d.Product).WithMany(p => p.Galleries)
+                .HasForeignKey(d => d.ProductId)
+                .OnDelete(DeleteBehavior.SetNull)
+                .HasConstraintName("FK_Gallery_Product");
+        });
+
         modelBuilder.Entity<InteriorDesigner>(entity =>
         {
             entity.HasKey(e => e.DesignerId).HasName("PK__Interior__45F52A1878C0C54A");
@@ -37,6 +74,31 @@ public partial class DecorVistaDbContext : DbContext
                 .HasForeignKey(d => d.UserId)
                 .OnDelete(DeleteBehavior.Cascade)
                 .HasConstraintName("FK__InteriorD__UserI__403A8C7D");
+        });
+
+        modelBuilder.Entity<Product>(entity =>
+        {
+            entity.HasKey(e => e.ProductId).HasName("PK__Products__B40CC6CD1E1E9884");
+
+            entity.Property(e => e.Brand).HasMaxLength(100);
+            entity.Property(e => e.Image).HasMaxLength(250);
+            entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.ProductName).HasMaxLength(150);
+        });
+
+        modelBuilder.Entity<ProductCategory>(entity =>
+        {
+            entity.HasKey(e => e.ProductCategoryId).HasName("PK__ProductC__3224ECCEEFC8D41C");
+
+            entity.HasOne(d => d.Category).WithMany(p => p.ProductCategories)
+                .HasForeignKey(d => d.CategoryId)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_ProductCategories_Category");
+
+            entity.HasOne(d => d.Product).WithMany(p => p.ProductCategories)
+                .HasForeignKey(d => d.ProductId)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_ProductCategories_Product");
         });
 
         modelBuilder.Entity<User>(entity =>

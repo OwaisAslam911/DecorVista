@@ -1,9 +1,86 @@
-﻿@{
+﻿@model IEnumerable<DecorVista.Models.User>
+@{
     Layout = "AdminLayout";
 }
 @{
     ViewData["Title"] = "DesignerRequests";
 }
 
-<h1>DesignerRequests</h1>
+<div class="content-wrapper">
+    <div class="container-fluid">
+
+        <div class="row mt-3">
+            <div class="col-lg-12 col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Pending Designer Requests</h5>
+                        <div class="table-responsive">
+                            <table class="table table-striped align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Approval Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.Any())
+                                    {
+                                        int i = 1;
+                                        foreach (var user in Model)
+                                        {
+                                            <tr>
+                                                <td>@i</td>
+                                                <td>@user.Username</td>
+                                                <td>@user.Email</td>
+                                                <td>
+                                                    <span class="badge bg-warning">@user.ApprovalStatus</span>
+                                                </td>
+                                                <td>
+                                                    <form asp-action="ApproveRequest" asp-controller="Admin" method="post" style="display:inline;">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@user.UserId" />
+                                                        <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                                    </form>
+
+                                                    <form asp-action="DeclineRequest" asp-controller="Admin" method="post" style="display:inline;">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@user.UserId" />
+                                                        <button type="submit" class="btn btn-sm btn-danger">Decline</button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                            i++;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="5">No pending designer requests.</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!--start overlay-->
+            <div class="overlay toggle-menu"></div>
+            <!--end overlay-->
+
+        </div>
+        <!-- End container-fluid-->
+
+    </div><!--End content-wrapper-->
+
+
+
+
 

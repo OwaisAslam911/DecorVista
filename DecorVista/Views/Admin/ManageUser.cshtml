@@ -1,10 +1,212 @@
-﻿
+﻿@model IEnumerable<DecorVista.Models.UserViewModel>
+
 @{
     Layout = "AdminLayout";
-}
-@{
     ViewData["Title"] = "ManageUser";
 }
 
-<h1>ManageUser</h1>
+<div class="content-wrapper">
+    <div class="container-fluid">
 
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+
+        <!-- User Form (Register / Edit) -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 id="formTitle">Register User</h5>
+            </div>
+            <div class="card-body">
+                <form id="userForm" method="post" asp-controller="Admin" asp-action="CreateUser">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="UserId" name="UserId" />
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="FirstName" name="FirstName" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="LastName" name="LastName" required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control" id="Username" name="Username" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="Email" name="Email" required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="Password" name="Password" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="ConfirmPassword" name="ConfirmPassword" />
+                        </div>
+                    </div>
+                    <small class="text-muted">Leave password fields blank while editing to keep existing password.</small>
+
+                    <div class="row mb-3 mt-2">
+                        <div class="col-md-6">
+                            <label class="form-label">Role</label>
+                            <select class="form-control" id="Role" name="Role" required>
+                                <option value="">Select Role</option>
+                                <option value="Homeowner">Homeowner</option>
+                                <option value="Designer">Designer</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Status</label>
+                            <select class="form-control" id="IsActive" name="IsActive">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-3">
+                        <!-- Save uses the form's action (CreateUser) -->
+                        <button type="submit" id="savebtn" class="btn btn-primary">Save User</button>
+
+                        <!-- Update will submit to EditUser via formaction -->
+                        <button type="submit" id="updatebtn" class="btn btn-success" style="display:none;"
+                                formaction="@Url.Action("EditUser","Admin")" formmethod="post">
+                            Update User
+                        </button>
+
+
+                        <button type="button" id="cancelBtn" class="btn btn-secondary" onclick="resetForm()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Users Table</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>First</th>
+                                <th>Last</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null)
+                            {
+                                int i = 1;
+                                foreach (var user in Model)
+                                {
+                                    <tr>
+                                        <td>@i</td>
+                                        <td>@user.FirstName</td>
+                                        <td>@user.LastName</td>
+                                        <td>@user.Username</td>
+                                        <td>@user.Email</td>
+                                        <td>@user.Role</td>
+                                        <td>
+                                            @if (user.IsActive)
+                                            {
+                                                <span class="badge bg-success">Active</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">Inactive</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-sm btn-warning"
+                                                    onclick="editUser(
+                                                        '@user.UserId',
+                                                        '@Html.Raw(user.FirstName?.Replace("'", "\\'"))',
+                                                        '@Html.Raw(user.LastName?.Replace("'", "\\'"))',
+                                                        '@Html.Raw(user.Username?.Replace("'", "\\'"))',
+                                                        '@Html.Raw(user.Email?.Replace("'", "\\'"))',
+                                                        '@user.Role',
+                                                        '@(user.IsActive.ToString().ToLower())'
+                                                    )">
+                                                Edit
+                                            </button>
+
+                                            <form asp-action="DeleteUser" asp-controller="Admin" method="post" style="display:inline;">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@user.UserId" />
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this user?')">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    i++;
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="8">No users found.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function editUser(userId, firstName, lastName, username, email, role, isActive) {
+        document.getElementById("formTitle").innerText = "Edit User";
+
+        document.getElementById("UserId").value = userId;
+        document.getElementById("FirstName").value = firstName;
+        document.getElementById("LastName").value = lastName;
+        document.getElementById("Username").value = username;
+        document.getElementById("Email").value = email;
+        document.getElementById("Role").value = role;
+        document.getElementById("IsActive").value = isActive;
+
+        // Clear password inputs (optional)
+        document.getElementById("Password").value = "";
+        document.getElementById("ConfirmPassword").value = "";
+
+        // toggle buttons
+        document.getElementById("savebtn").style.display = "none";
+        document.getElementById("updatebtn").style.display = "inline-block";
+        // scroll up to the form
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetForm() {
+        document.getElementById("formTitle").innerText = "Register User";
+        document.getElementById("userForm").reset();
+        document.getElementById("UserId").value = "";
+        document.getElementById("savebtn").style.display = "inline-block";
+        document.getElementById("updatebtn").style.display = "none";
+    }
+</script>

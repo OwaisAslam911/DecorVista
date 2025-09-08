@@ -21,19 +21,19 @@ namespace DecorVista.Controllers
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
             if (!ModelState.IsValid)
-                return View(model);
+                return View("Index", model); // 👈 go back to Index.cshtml
 
             if (model.Password != model.ConfirmPassword)
             {
                 ModelState.AddModelError("", "Passwords do not match.");
-                return View(model);
+                return View("Index", model); // 👈 same here
             }
 
             var user = new User
             {
                 Username = model.Username,
                 Email = model.Email,
-                PasswordHash = model.Password, // ⚠️ Plain text (for demo only)
+                PasswordHash = model.Password, // ⚠ plain text
                 Role = model.Role,
                 ApprovalStatus = model.Role == "Homeowner" ? "Approved" : "Pending",
                 CreatedAt = DateTime.Now,
@@ -43,17 +43,14 @@ namespace DecorVista.Controllers
             db.Users.Add(user);
             await db.SaveChangesAsync();
 
-            // Add user details
             var userDetail = new UserDetail
             {
                 UserId = user.UserId,
-       
                 ContactNumber = model.Phone,
                 Address = model.Address
             };
             db.UserDetails.Add(userDetail);
 
-            // If Designer role → store in InteriorDesigner table (waiting for admin approval)
             if (model.Role == "Designer")
             {
                 var designer = new InteriorDesigner
@@ -68,8 +65,9 @@ namespace DecorVista.Controllers
 
             await db.SaveChangesAsync();
 
-            return RedirectToAction("Login", "Account");
+            return RedirectToAction("Index", "Login");
         }
+
 
 
     }

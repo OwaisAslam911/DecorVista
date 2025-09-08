@@ -1,9 +1,125 @@
-﻿@{
-    Layout = "AdminLayout";
-}
+﻿@model List<DecorVista.Models.Product>
 @{
-    ViewData["Title"] = "Products";
+    Layout = "AdminLayout";
+    ViewBag.Title = "Products";
+    var categories = ViewBag.Categories as List<DecorVista.Models.Category>;
+    var selectedCategories = ViewBag.SelectedCategories as List<int> ?? new List<int>();
 }
 
-<h1>Products</h1>
+<div class="content-wrapper">
+    <div class="container-fluid">
 
+        <!-- CREATE / EDIT PRODUCT CARD -->
+        <div class="row mt-3">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">@((ViewBag.EditProduct != null) ? "Edit Product" : "Add New Product")</h5>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="SaveProducts" method="post" enctype="multipart/form-data">
+                            <input type="hidden" name="ProductId" value="@ViewBag.EditProduct?.ProductId" />
+
+                            <div class="mb-3">
+                                <label class="form-label">Name</label>
+                                <input type="text" name="ProductName" class="form-control" value="@ViewBag.EditProduct?.ProductName" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Brand</label>
+                                <input type="text" name="Brand" class="form-control" value="@ViewBag.EditProduct?.Brand" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Price</label>
+                                <input type="number" name="Price" class="form-control" step="0.01" value="@ViewBag.EditProduct?.Price" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea name="Description" class="form-control">@ViewBag.EditProduct?.Description</textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Image</label>
+                                <input type="file" name="imageFile" class="form-control" />
+                                @if(ViewBag.EditProduct?.Image != null)
+                                {
+                                    <img src="~/uploads/@ViewBag.EditProduct.Image" width="80" class="mt-2" />
+                                }
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Categories</label>
+                                <select name="CategoryId" class="form-select form-control" required>
+
+                                <option value="">select Category</option>
+                                @foreach(var cat in ViewBag.Categories as List<DecorVista.Models.Category>)
+                                {
+                                    <option value="@cat.CategoryId">
+                                        @cat.CategoryName
+                                    </option>
+                                }
+                            </select>
+
+                            </div>
+
+                            <button type="submit" class="btn btn-success">Save</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTS TABLE CARD -->
+        <div class="row mt-4">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">Products List</h5>
+                    </div>
+                    <div class="card-body table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead class="table">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Brand</th>
+                                    <th>Price</th>
+                                    <th>Categories</th>
+                                    <th>Image</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach(var p in Model)
+                                {
+                                    <tr>
+                                        <td>@p.ProductName</td>
+                                        <td>@p.Brand</td>
+                                        <td>@p.Price</td>
+                                        <td>
+                                            @foreach(var pc in p.ProductCategories)
+                                            {
+                                                @pc.Category.CategoryName <br />
+                                            }
+                                        </td>
+                                        <td>
+                                            @if(p.Image != null)
+                                            {
+                                                <img src="~/uploads/@p.Image" width="50" />
+                                            }
+                                        </td>
+                                        <td>
+                                            <a asp-action="Edit" asp-route-id="@p.ProductId" class="btn btn-sm btn-primary">Edit</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
