@@ -21,6 +21,8 @@ public partial class User
 
     public bool? IsActive { get; set; }
 
+    public virtual ICollection<Cart> Carts { get; set; } = new List<Cart>();
+
     public virtual ICollection<InteriorDesigner> InteriorDesigners { get; set; } = new List<InteriorDesigner>();
 
     public virtual ICollection<UserDetail> UserDetails { get; set; } = new List<UserDetail>();

@@ -1,4 +1,9 @@
-﻿
+﻿@inject IHttpContextAccessor HttpContextAccessor;
+@{
+    var username = HttpContextAccessor.HttpContext.Session.GetString("UserName");
+    var UserEmail = HttpContextAccessor.HttpContext.Session.GetString("UserEmail");
+    var Role = HttpContextAccessor.HttpContext.Session.GetString("Role");
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,6 +24,7 @@
         }
 
         body {
+            padding-top: 90px;
             font-family: 'Open Sans', sans-serif;
             line-height: 1.6;
             color: var(--text-dark);
@@ -272,25 +278,69 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="#home">Home</a>
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                  
+                    
+                  
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Products">Products</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#designs">Gallery</a>
+                        <a class="nav-link" asp-controller="Home" asp-action="Cart">Cart</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#designers">Designers</a>
+                        <a class="nav-link" asp-controller="Home" asp-action="Gallery"> Gallery</a>
                     </li>
+                    @if(Role == "Admin")
+                    {
                     <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
+                        <a class="nav-link" asp-action="Index" asp-controller="Admin">Admin</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
-                    </li>
-                </ul>
+                        
+                    }
 
-                <div class="d-flex">
-                    <a href="index.html" class="btn btn-get-started">Get Started</a>
-                </div>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-user"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li class="dropdown-item user-details">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-2">
+                                        <i class="fa-solid fa-circle-user fa-2x text-secondary"></i>
+                                    </div>
+                                    <div>
+                                        @if (username != null)
+                                        {
+                                            <h6 class="mb-0">@username</h6>
+                                            <small class="text-muted">@UserEmail</small>
+                                        }
+                                    </div>
+                                </div>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                @if(username != null)
+                                {
+                                <a asp-controller="Login" asp-action="Logout" class="dropdown-item d-flex align-items-center">
+                                    <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+                                    </a>
+
+                                }
+                                else
+                                {
+                                    <a asp-controller="Login" asp-action="Index" class="dropdown-item d-flex align-items-center">
+                                        <i class="fa-solid fa-right-from-bracket me-2"></i> Login
+                                    </a>
+                                }
+                            </li>
+                        </ul>
+                    </li>
+
+                </ul>
             </div>
         </div>
     </nav>

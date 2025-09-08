@@ -14,7 +14,7 @@ namespace DecorVista.Controllers
         {
             this.db = db;
             this.accessor = accessor;
-            env = env;
+            this.env = env;
         }
 
         // Dashboard
@@ -314,7 +314,78 @@ namespace DecorVista.Controllers
 
         public IActionResult Gallery()
         {
-            return View();
+            {
+                ViewBag.Products = db.Products.ToList();
+                var galleries = db.Galleries
+                                   .Include(g => g.Product)
+                                   .ToList();
+                return View(galleries);
+            }
+        }
+        // CREATE + UPDATE
+        [HttpPost]
+        public async Task<IActionResult> SaveGallery(Gallery model, IFormFile? imageFile)
+        {
+            if (imageFile != null && imageFile.Length > 0)
+            {
+                var fileName = Guid.NewGuid() + Path.GetExtension(imageFile.FileName);
+                var filePath = Path.Combine(env.WebRootPath, "uploads", fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await imageFile.CopyToAsync(stream);
+                }
+
+                model.Image = fileName;
+            }
+
+            if (model.GalleryId == 0)
+            {
+                db.Galleries.Add(model);
+            }
+            else
+            {
+                var existing = db.Galleries.Find(model.GalleryId);
+                if (existing != null)
+                {
+                    existing.Caption = model.Caption;
+                    existing.Category = model.Category;
+                    existing.Theme = model.Theme;
+                    existing.ColorScheme = model.ColorScheme;
+                    if (!string.IsNullOrEmpty(model.Image)) // update only if new image uploaded
+                        existing.Image = model.Image;
+                }
+            }
+
+            await db.SaveChangesAsync();
+            return RedirectToAction("Gallery");
+        }
+
+        // EDIT
+        public IActionResult EditGallery(int id)
+        {
+            var gallery = db.Galleries.Find(id);
+            if (gallery == null) return RedirectToAction("Gallery");
+
+            ViewBag.Products = db.Products.ToList();
+            ViewBag.EditGallery = gallery;
+
+            var galleries = db.Galleries.Where(g => g.IsActive).ToList();
+            return View("Gallery", galleries);
+        }
+
+        // DELETE (soft delete)
+
+        public IActionResult DeleteCategories(int id)
+        {
+            var gallery = db.Galleries.Find(id);
+            if (gallery != null)
+            {
+                gallery.IsActive = false;
+                db.SaveChanges();
+            }
+            return RedirectToAction("Index");
         }
     }
 }
+

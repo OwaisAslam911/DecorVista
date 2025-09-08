@@ -21,7 +21,7 @@ public partial class Gallery
 
     public DateTime? CreatedAt { get; set; }
 
-    public bool? IsActive { get; set; }
+    public bool IsActive { get; set; }
 
     public virtual Product? Product { get; set; }
 }

@@ -28,8 +28,8 @@ public partial class DecorVistaDbContext : DbContext
     public virtual DbSet<User> Users { get; set; }
 
     public virtual DbSet<UserDetail> UserDetails { get; set; }
+    public virtual DbSet<Cart> Carts { get; set; }
 
-   
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Category>(entity =>

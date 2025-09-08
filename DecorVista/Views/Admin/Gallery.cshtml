@@ -1,7 +1,110 @@
-﻿
+﻿@model List<DecorVista.Models.Gallery>
 @{
+    Layout = "AdminLayout";
     ViewData["Title"] = "Gallery";
+    var products = ViewBag.Products as List<DecorVista.Models.Product>;
+    var editGallery = ViewBag.EditGallery as DecorVista.Models.Gallery;
 }
 
+<div class="content-wrapper">
+    <div class="container-fluid">
 
+        <!-- Create / Edit Form -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>@(editGallery != null ? "Edit Gallery" : "Add Gallery")</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="SaveGallery" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="GalleryId" value="@editGallery?.GalleryId" />
 
+                    <div class="mb-3">
+                        <label class="form-label">Upload Image</label>
+                        <input type="file" class="form-control" name="imageFile" @(editGallery == null ? "required" : "") />
+                        @if (editGallery != null)
+                        {
+                            <img src="~/uploads/@editGallery.Image" width="100" class="mt-2" />
+                        }
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Caption</label>
+                        <input type="text" class="form-control" name="Caption" value="@editGallery?.Caption" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <input type="text" class="form-control" name="Category" value="@editGallery?.Category" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Theme</label>
+                        <input type="text" class="form-control" name="Theme" value="@editGallery?.Theme" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Color Scheme</label>
+                        <input type="text" class="form-control" name="ColorScheme" value="@editGallery?.ColorScheme" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Product</label>
+                        <select name="ProductId" class="form-select">
+                            <option value="">-- Select Product --</option>
+                            @foreach (var p in products)
+                            {
+                                <option value="@p.ProductId" >@p.ProductName</option>
+                            }
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+
+        <hr />
+
+        <!-- Table -->
+        <div class="row mt-3">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Gallery Table</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Image</th>
+                                    <th>Caption</th>
+                                    <th>Category</th>
+                                    <th>Theme</th>
+                                    <th>Color</th>
+                                    <th>Product</th>
+                                    <th>Actions</th>
+                                </tr>
+                                @foreach (var g in Model)
+                                {
+                                    <tr>
+                                        <td>@g.GalleryId</td>
+                                        <td><img src="~/uploads/@g.Image" width="80" /></td>
+                                        <td>@g.Caption</td>
+                                        <td>@g.Category</td>
+                                        <td>@g.Theme</td>
+                                        <td>@g.ColorScheme</td>
+                                        <td>@g.Product?.ProductName</td>
+                                        <td>
+                                            <a asp-action="EditGallery" asp-route-id="@g.GalleryId" class="btn btn-sm btn-warning">Edit</a>
+                                            <a asp-action="DeleteGallery" asp-route-id="@g.GalleryId" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

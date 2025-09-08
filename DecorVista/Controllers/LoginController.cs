@@ -30,6 +30,7 @@ namespace DecorVista.Controllers
                     HttpContext.Session.SetString("UserEmail", user.Email);
                     HttpContext.Session.SetString("UserName", user.Username);
                     HttpContext.Session.SetInt32("UserId", user.UserId);
+                    HttpContext.Session.SetString("Role", user.Role);
                     // TODO: set session/cookie here
                     if (user.Role == "Admin")
                         return RedirectToAction("Index", "Admin");
@@ -45,5 +46,15 @@ namespace DecorVista.Controllers
 
             return View("Index", model);
         }
+
+    public IActionResult Logout()
+    {
+        // If you are using Session
+        HttpContext.Session.Clear();
+
+   
+
+        return RedirectToAction("Index", "Login"); 
+    }
     }
 }

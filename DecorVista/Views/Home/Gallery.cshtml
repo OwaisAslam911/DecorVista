@@ -1,0 +1,41 @@
+﻿@model List<DecorVista.Models.Gallery>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Gallery</h2>
+
+    <div class="row">
+        @foreach (var g in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-lg border-0 rounded-3 h-100">
+                    <img src="~/uploads/@g.Image" class="card-img-top" alt="@g.Caption" style="height:250px; object-fit:cover;" />
+
+                    <div class="card-body">
+                        <h5 class="card-title">@g.Caption</h5>
+                        <p class="card-text">
+                            <strong>Theme:</strong> @g.Theme <br />
+                            <strong>Category:</strong> @g.Category <br />
+                            <strong>Color Scheme:</strong> @g.ColorScheme
+                        </p>
+                    </div>
+
+                    <div class="card-footer bg-white text-center">
+                        @if (g.Product != null)
+                        {
+                            <form asp-action="AddToCart" asp-controller="User" method="post" class="d-inline">
+                                <input type="hidden" name="productId" value="@g.Product.ProductId" />
+                                <button type="submit" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No product linked</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
